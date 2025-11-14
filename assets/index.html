@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do List</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8f0ff;
+}
+.box {
+    position: relative;
+    width: 450px;
+    height: 500px;
+    padding: 30px 50px;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(167,139, 250, 0.3), 0 4px 10px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+}
+h1 {
+    width: 100%;
+    font-weight: 600;
+    text-align: center;
+    color: #7a5ca0;
+    font-size: 1.75rem;
+    margin-bottom: 10px;
+}
+#inputbox {
+    position: relative;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 15px 20px;
+    border-radius: 22px;
+    font-size: 1em;
+    background: #ffffff;
+    color: #4b4453;
+    box-shadow: 0 0 8px rgba(167,139, 250, 0.4);
+}
+.box li {
+    position: relative;
+    width: calc(100% - 40px);
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; */
+    background: #d8c1ff;
+    margin: 15px 0;
+    padding: 10px 10px 10px 45px;
+    min-height: 40px;
+    cursor: pointer;
+    border-radius: 22px;
+    color: #4b4453;
+    box-shadow: 0 0 5px rgba(167, 139,250, 0.3);
+}
+.box li i {
+    position: absolute;
+    right: -40px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ff9aa2;
+    border-radius: 60%;
+    box-shadow: 0 0 5px rgba(255, 154, 162, 0.5);
+}
+.box li i::before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 2px;
+    background: #ffffff;
+    transform: rotate(45deg);
+}
+.box li i::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 2px;
+    background: #ffffff;
+    transform: rotate(-45deg);
+}
+.box li::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    width: 30px;
+    height: 30px;
+    background: #c5a3ff;
+    border-radius: 50%;
+}
+.box li.done {
+    background: #e5f7d9;
+}
+.box li.done::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    width: 12px;
+    height: 6px;
+    border-left: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    transform: rotate(315deg);
+}
+#list {
+    position: relative;
+    margin-top: 20px;
+    height: 350px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+::-webkit-scrollbar-track {
+    box-shadow: 5px;
+    background: #f3e8ff;
+}
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #a78bfa;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #7c5cff;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- The main box container for the entire to do list app -->
+        <div class="box">
+            <h1>To Do List</h1>
+            <!-- input field where the user types their tasks -->
+            <input type="text" placeholder="Enter your task here..." id="inputbox">
+            <!-- An unordered list that holds all the task to be entered by the user -->
+            <ul id="list"></ul>
+        </div>
+    </div>
+    
+</body>
+<script>
+    
+let inputbox = document.querySelector('#inputbox');
+let list = document.querySelector('#list');
+
+// Listens for the key presses in the input box
+inputbox.addEventListener("keyup", function(event){
+    // if the user presses "Enter"
+    if (event.key == "Enter") {
+        // Call addItem() with the typed text
+        addItem(this.value)
+        // clear the input field
+        this.value = ""
+    }
+})
+
+// Function to create and add a new task item
+let addItem = (inputbox) => {
+    let listItem = document.createElement("li");
+    listItem.innerHTML = `${inputbox}<i></i>`;
+
+        // Mark task as Done when clicked on
+        listItem.addEventListener("click", function(){
+            this.classList.toggle('done');
+        })
+
+        // remove the task when the button is clicked on
+        listItem.querySelector("i").addEventListener("click", function(){
+            listItem.remove();
+        })
+
+        // Add a new task item to the list
+        list.appendChild(listItem);
+};
+
+</script>
+</html>
